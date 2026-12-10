@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nebraska Senate Election Results — Pete Ricketts by County</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-header">
+    <div class="container">
+      <p class="eyebrow">Nebraska Election Data</p>
+      <h1>Pete Ricketts Senate Results by County</h1>
+      <p class="subtitle">
+        Explore how Pete Ricketts performed across Nebraska’s 93 counties compared with prior Republican Senate candidates and Republican presidential averages.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section aria-label="Summary statistics" class="kpi-grid" id="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Counties Shown</span>
+        <strong class="kpi-value" id="kpi-count">—</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Avg. Ricketts Vote</span>
+        <strong class="kpi-value" id="kpi-ricketts">—</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Avg. Gap vs. Prior Senate</span>
+        <strong class="kpi-value" id="kpi-senate-gap">—</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Avg. Gap vs. GOP Pres.</span>
+        <strong class="kpi-value" id="kpi-pres-gap">—</strong>
+      </div>
+    </section>
+
+    <section aria-label="County search" class="controls-bar">
+      <div class="search-field">
+        <label for="county-search">Search for your county</label>
+        <div class="search-input-wrap">
+          <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="county-search"
+            placeholder="e.g., Douglas, Lancaster, Blaine…"
+            autocomplete="off"
+            aria-controls="results-table"
+          >
+        </div>
+      </div>
+      <p class="search-hint" id="visible-count">Loading county results…</p>
+    </section>
+
+    <section id="spotlight" class="spotlight hidden" aria-live="polite" aria-label="Selected county breakdown">
+      <div class="spotlight-header">
+        <div>
+          <span class="spotlight-kicker">County Spotlight</span>
+          <h2 id="spotlight-name">County</h2>
+        </div>
+        <button type="button" id="spotlight-close" class="spotlight-close" aria-label="Close county spotlight">Close</button>
+      </div>
+      <div class="spotlight-metrics">
+        <div class="spotlight-metric">
+          <span class="metric-label">Pete Ricketts</span>
+          <strong class="metric-value" id="spot-ricketts">—</strong>
+        </div>
+        <div class="spotlight-metric">
+          <span class="metric-label">Prior GOP Senate Avg.</span>
+          <strong class="metric-value" id="spot-senate">—</strong>
+        </div>
+        <div class="spotlight-metric">
+          <span class="metric-label">Gap vs. Prior Senate</span>
+          <strong class="metric-value" id="spot-senate-gap">—</strong>
+        </div>
+        <div class="spotlight-metric">
+          <span class="metric-label">GOP Presidential Avg.</span>
+          <strong class="metric-value" id="spot-pres">—</strong>
+        </div>
+        <div class="spotlight-metric">
+          <span class="metric-label">Gap vs. GOP Presidential</span>
+          <strong class="metric-value" id="spot-pres-gap">—</strong>
+        </div>
+      </div>
+      <div class="bar-compare" aria-hidden="true">
+        <div class="bar-row">
+          <span class="bar-label">Ricketts</span>
+          <div class="bar-track"><div class="bar-fill bar-ricketts" id="bar-ricketts"></div></div>
+          <span class="bar-pct" id="bar-ricketts-pct"></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Prior Senate</span>
+          <div class="bar-track"><div class="bar-fill bar-senate" id="bar-senate"></div></div>
+          <span class="bar-pct" id="bar-senate-pct"></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">GOP Pres.</span>
+          <div class="bar-track"><div class="bar-fill bar-pres" id="bar-pres"></div></div>
+          <span class="bar-pct" id="bar-pres-pct"></span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="County election results table">
+      <div id="sr-status" role="status" class="visually-hidden"></div>
+
+      <div tabindex="0" role="region" aria-labelledby="table-caption" class="table-wrapper">
+        <table id="results-table">
+          <caption id="table-caption">
+            Nebraska county-level comparison of Pete Ricketts’s Senate vote share against prior GOP Senate and GOP Presidential averages. Click any column header to sort, or click a county row to inspect details.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col" data-type="text" aria-sort="ascending">
+                <button type="button" commandfor="results-table" command="--sort" aria-description="Sortable">
+                  <span>County</span>
+                  <svg class="sort-icon" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor">
+                    <path class="arrow-up" d="M8 3.5l3.5 4h-7L8 3.5z" />
+                    <path class="arrow-down" d="M8 12.5l-3.5-4h7L8 12.5z" />
+                  </svg>
+                </button>
+              </th>
+              <th scope="col" data-type="number" class="num">
+                <button type="button" commandfor="results-table" command="--sort" aria-description="Sortable">
+                  <span>Ricketts %</span>
+                  <svg class="sort-icon" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor">
+                    <path class="arrow-up" d="M8 3.5l3.5 4h-7L8 3.5z" />
+                    <path class="arrow-down" d="M8 12.5l-3.5-4h7L8 12.5z" />
+                  </svg>
+                </button>
+              </th>
+              <th scope="col" data-type="number" class="num">
+                <button type="button" commandfor="results-table" command="--sort" aria-description="Sortable">
+                  <span>Prior GOP Senate %</span>
+                  <svg class="sort-icon" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor">
+                    <path class="arrow-up" d="M8 3.5l3.5 4h-7L8 3.5z" />
+                    <path class="arrow-down" d="M8 12.5l-3.5-4h7L8 12.5z" />
+                  </svg>
+                </button>
+              </th>
+              <th scope="col" data-type="number" class="num">
+                <button type="button" commandfor="results-table" command="--sort" aria-description="Sortable">
+                  <span>Gap vs. Prior Senate</span>
+                  <svg class="sort-icon" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor">
+                    <path class="arrow-up" d="M8 3.5l3.5 4h-7L8 3.5z" />
+                    <path class="arrow-down" d="M8 12.5l-3.5-4h7L8 12.5z" />
+                  </svg>
+                </button>
+              </th>
+              <th scope="col" data-type="number" class="num">
+                <button type="button" commandfor="results-table" command="--sort" aria-description="Sortable">
+                  <span>GOP Pres. Avg %</span>
+                  <svg class="sort-icon" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor">
+                    <path class="arrow-up" d="M8 3.5l3.5 4h-7L8 3.5z" />
+                    <path class="arrow-down" d="M8 12.5l-3.5-4h7L8 12.5z" />
+                  </svg>
+                </button>
+              </th>
+              <th scope="col" data-type="number" class="num">
+                <button type="button" commandfor="results-table" command="--sort" aria-description="Sortable">
+                  <span>Gap vs. GOP Pres.</span>
+                  <svg class="sort-icon" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor">
+                    <path class="arrow-up" d="M8 3.5l3.5 4h-7L8 3.5z" />
+                    <path class="arrow-down" d="M8 12.5l-3.5-4h7L8 12.5z" />
+                  </svg>
+                </button>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+            <!-- Populated from results.csv -->
+          </tbody>
+        </table>
+
+        <div id="empty-state" class="empty-state hidden">
+          No Nebraska counties match your search. Try another county name or clear the search box.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <div class="container">
+      <p>
+        Gaps are calculated in percentage points: <strong>Gap vs. Prior Senate</strong> = Ricketts % − Prior GOP Senate Avg %; <strong>Gap vs. GOP Pres.</strong> = Ricketts % − GOP Presidential Avg %.
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
